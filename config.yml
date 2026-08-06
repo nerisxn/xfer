@@ -1,0 +1,21 @@
+package:
+  header:
+    magic: "something"
+    version: "0.0.1"
+
+  #
+  payload:
+    path: "../GPIO_LED/build/led.bin"
+
+  output: 
+    path: "firmware.pkg"
+  
+  byteorder: "little"
+
+  crc:
+    enabled: true
+
+transport:
+  protocol: "usart"
+  host: "127.0.0.1"
+  port: 1234
