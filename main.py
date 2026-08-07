@@ -5,7 +5,7 @@ from pathlib import Path
 
 from transport.usart import USARTRenode
 
-from protocol import crc, encoder, header
+from protocol import encoder, header
 from utils.file_io import read_file, write_file
 
 
@@ -137,26 +137,19 @@ class Commands:
     
         output_path = self.pkg["output"].get("path")
         crc_enabled = self.pkg["crc"].get("enabled")
+        byteorder   = self.pkg["byteorder"]
 
         head = header.build_header(self.config)
         
         payload = self.io_bin.read_bin()
 
-        checksum = None
-
-        if crc_enabled:
-
-            byteorder = self.pkg["byteorder"]
-            checksum = crc.crc32(payload, byteorder)
-
-        else:
-            checksum = None
-        
+        crc_enabled = crc_enabled   
 
         encoded = encoder.encode(
             head,  
-            payload, 
-            checksum)
+            payload,
+            byteorder, 
+            crc_enabled)
 
         update_config = False
 

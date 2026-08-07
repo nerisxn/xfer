@@ -1,5 +1,11 @@
+from .crc import crc32
+from typing  import Literal
 
-def encode(header:bytes, payload:bytes, checksum: bytes | None=None):
+
+ByteOrder = Literal["little", "big"]
+
+
+def encode(header:bytes, payload:bytes,byteorder:ByteOrder, crc_enabled: bool = False, ):
     if not header:
         raise ValueError("No header")
 
@@ -10,9 +16,12 @@ def encode(header:bytes, payload:bytes, checksum: bytes | None=None):
      
     body = header + payload
 
-    if checksum is None:
-        return body
+    if crc_enabled:
+        print("crc enabled")
 
-    else:
-        data = body + checksum
-        return data
+        body += crc32(body, byteorder)
+        print("crc complete")
+
+    return body
+
+  
