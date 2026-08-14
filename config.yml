@@ -1,21 +1,32 @@
 package:
   header:
-    magic: "something"
+    # Magic value identifying an xfer firmware package.
+    magic: 0xDEADBEEF
+
+    # Firmware package version.
     version: "0.0.1"
 
-  #
+  # Path to the firmware image to be packaged.
   payload:
     path: "../GPIO_LED/build/led.bin"
 
-  output: 
+  # Output path for the generated firmware package.
+  output:
     path: "firmware.pkg"
-  
+
+  # Byte order used for multi-byte header fields.
   byteorder: "little"
 
+  # Enable CRC generation for package integrity checking.
   crc:
     enabled: true
 
 transport:
+  # UART/USART transport protocol.
   protocol: "usart"
+
+  # Transport endpoint address.
   host: "127.0.0.1"
+
+  # Transport endpoint port.
   port: 1234
