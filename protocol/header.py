@@ -41,7 +41,7 @@ def encode_field(key: str, value, byteorder: ByteOrder) -> bytearray:
         value_bytes = (1 if value else 0).to_bytes(1, byteorder)
         value_type = 3
     elif isinstance(value, int):
-        value_bytes = value.to_bytes(4, byteorder, signed=True)
+        value_bytes = value.to_bytes(4, byteorder, signed=False)
         value_type = 1
     elif isinstance(value, str):
         value_bytes = value.encode("utf-8")
@@ -94,7 +94,7 @@ def encode_section(section: dict, byteorder: ByteOrder, prefix: str = "") -> byt
     return bytes(data)
 
 
-def build_header(config: dict) -> bytes:
+def build_header(config: dict, payload_size: int) -> bytes:
     """
     Build the package header from configuration.
 
@@ -113,4 +113,7 @@ def build_header(config: dict) -> bytes:
     package = config["package"]
     byteorder = package["byteorder"]
 
-    return encode_section(package["header"], byteorder)
+    header_config = dict(package["header"])
+    header_config["payload_size"] = payload_size
+
+    return encode_section(header_config, byteorder)

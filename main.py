@@ -228,11 +228,13 @@ class Commands:
         crc_enabled = self.pkg["crc"].get("enabled")
         byteorder = self.pkg["byteorder"]
 
-        # Build package header from configuration
-        head = header.build_header(self.config)
-
         # Read raw firmware payload
         payload = self.io_bin.read_bin()
+
+        # Build package header from configuration
+        head = header.build_header(self.config, len(payload))
+
+       
 
         # Encode header and payload with optional CRC
         encoded = encoder.encode(
