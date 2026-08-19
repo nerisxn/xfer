@@ -31,6 +31,7 @@ class USARTRenode:
             socket.error: If connection to host:port fails
         """
         self.sock = socket.create_connection((self.host, self.port))
+        print("TCP CONNECTED")
 
     def sendchunks(self, packet: bytes, length: int | None = None) -> None:
         """
@@ -52,8 +53,9 @@ class USARTRenode:
         if length is None:
             length = len(packet)
 
-        # Send specified number of bytes from packet
+        print(f"SENDING {length} BYTES")
         self.sock.sendall(packet[:length])
+        print("SEND COMPLETE")
 
     def close(self) -> None:
         """
@@ -63,3 +65,5 @@ class USARTRenode:
         """
         if self.sock:
             self.sock.close()
+            self.sock = None
+            print("TCP CLOSED")
